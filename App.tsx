@@ -19,6 +19,7 @@ import { LiveClassManager } from './Teacher';
 import { MySubjects, SubjectsAdmin } from './Subjects';
 import { Registrations, Tutors, QuestionBank, ManageTournaments } from './Admin';
 import People from './People';
+import HelpAssistant from './HelpAssistant';
 
 type NavItem = [string, string, any];
 
@@ -84,7 +85,7 @@ export default function App() {
     <header className="sticky top-0 z-30 backdrop-blur-xl bg-surf/70 border-b border-line"><div className="max-w-7xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-2"><Logo onClick={() => setPage('home')} />
       <div className="flex items-center gap-1.5 sm:gap-2"><div className="hidden sm:block"><Lang /></div><button className="iconbtn sm:hidden text-xs font-extrabold" aria-label="Change language" onClick={() => lang(getLang() === 'en' ? 'fr' : 'en')}>{getLang() === 'en' ? 'FR' : 'EN'}</button><Theme /><button className="btn ghost hidden sm:inline-flex" onClick={() => setPage('login')}>{t('login')}</button><button className="btn primary !px-4 sm:!px-[22px] !py-2.5 sm:!py-3" onClick={() => setPage(window.innerWidth < 640 ? 'login' : 'register')}>{window.innerWidth < 640 ? t('login') : t('register')}</button></div></div></header>
     <main className="flex-1">{page === 'login' || page === 'register' ? <Auth mode={page} setMode={setPage as any} back={() => setPage('home')} onLogin={(x) => startSession(x)} /> : <Home onRegister={() => setPage('register')} onLogin={() => setPage('login')} />}</main>
-    <footer className="border-t border-line p-8 text-center text-sm text-mute bg-surf/40">FUTURE FOCUS ACADEMY &middot; Cameroon &middot; Learn. Practice. Achieve. &middot; &copy; {new Date().getFullYear()}</footer></div>);
+    <footer className="border-t border-line p-8 text-center text-sm text-mute bg-surf/40">FUTURE FOCUS ACADEMY &middot; Cameroon &middot; Learn. Practice. Achieve. &middot; &copy; {new Date().getFullYear()}</footer><HelpAssistant user={null} tabbar={false} /></div>);
 
   const side = (<div className="flex flex-col h-full"><div className="p-5"><Logo onClick={() => go('dashboard')} /></div>
     <nav className="px-3 flex-1 overflow-y-auto space-y-1 pb-3">{nav.map(([id, label, I]) => <button key={id} onClick={() => go(id)} className={'navbtn ' + (page === id ? 'active' : '')}><I size={18} /><span className="flex-1">{label}</span>{id === 'notifications' && unread > 0 && <span className="bg-accent text-white text-[10px] font-black rounded-full min-w-[18px] h-[18px] grid place-items-center px-1">{unread > 9 ? '9+' : unread}</span>}</button>)}</nav>
@@ -94,12 +95,13 @@ export default function App() {
 
   return (<div className="min-h-screen lg:grid lg:grid-cols-[264px_1fr]">
     <aside className="hidden lg:block bg-surf/70 backdrop-blur-xl border-r border-line sticky top-0 h-screen">{side}</aside>
-    {open && <div className="lg:hidden fixed inset-0 z-40 flex"><aside className="w-[280px] max-w-[85vw] bg-surf border-r border-line h-full">{side}</aside><button aria-label="Close menu" className="flex-1 bg-black/60" onClick={() => setOpen(false)} /></div>}
+    {open && <div className="lg:hidden fixed top-0 left-0 right-0 bottom-0 z-40 flex"><aside className="w-[280px] max-w-[85vw] bg-surf border-r border-line h-full">{side}</aside><button aria-label="Close menu" className="flex-1 bg-black/60" onClick={() => setOpen(false)} /></div>}
     <div className="min-w-0 flex flex-col"><header className="sticky top-0 z-30 bg-surf/70 backdrop-blur-xl border-b border-line"><div className="px-4 md:px-8 h-[64px] flex items-center justify-between gap-3">
       <div className="flex items-center gap-3 min-w-0"><button className="lg:hidden p-2 -ml-2" aria-label="Open menu" onClick={() => setOpen(true)}>{open ? <X /> : <Menu />}</button><h2 className="display text-lg truncate">{title}</h2></div>
       <div className="flex items-center gap-2"><div className="hidden sm:block"><Lang /></div><Theme /><button aria-label={t('notifications')} onClick={() => go('notifications')} className="iconbtn relative"><Bell size={18} />{unread > 0 && <span className="absolute -top-0.5 -right-0.5 bg-accent text-white text-[10px] font-black rounded-full min-w-[18px] h-[18px] grid place-items-center">{unread > 9 ? '9+' : unread}</span>}</button></div></div></header>
       <main key={getLang() + page} className="p-4 md:p-8 pb-28 lg:pb-10 max-w-7xl w-full mx-auto">{view()}</main></div>
     <nav className="tabbar lg:hidden no-print" aria-label="Main">{tabs.map(([id, label, I]) => <button key={id} onClick={() => go(id)} className={'tab ' + (page === id ? 'active' : '')}><I size={20} /><span>{label}</span></button>)}<button onClick={() => setOpen(true)} className="tab"><MoreHorizontal size={20} /><span>More</span></button></nav>
+    <HelpAssistant user={u} tabbar />
     {msg && <div role="status" className="fixed bottom-24 lg:bottom-6 right-4 left-4 sm:left-auto bg-navy text-white p-4 rounded-2xl shadow-2xl max-w-sm z-50" onClick={() => setMsg('')}>{msg}</div>}
   </div>);
 }
