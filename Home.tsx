@@ -8,11 +8,11 @@ const Arrow = () => <i><ArrowRight size={17} /></i>;
 export default function Home({ onRegister, onLogin }: { onRegister: () => void; onLogin: () => void }) {
   return (<>
     <section className="relative overflow-hidden">
-      <div className="ghost-word absolute -bottom-10 -left-2 text-[clamp(7rem,24vw,17rem)] hidden sm:block" aria-hidden>learn</div>
+      <div className="ghost-word ghost-big absolute -bottom-10 -left-2 hidden sm:block" aria-hidden>learn</div>
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14 md:pt-16 md:pb-24 grid lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-6 items-center">
         <div>
           <p className="eyebrow">E-learning &middot; Cameroon GCE</p>
-          <h1 className="mt-5 leading-[.9] tracking-[-0.045em] text-[clamp(3.1rem,12.5vw,7.6rem)]">Future<br />Focus<br /><span className="text-accent">Academy</span></h1>
+          <h1 className="hero-title mt-5 leading-[.9] tracking-[-0.045em]">Future<br />Focus<br /><span className="text-accent">Academy</span></h1>
           <p className="text-mute text-base sm:text-lg md:text-xl leading-relaxed mt-6 max-w-xl">{t('heroSub')}</p>
           <p className="display italic text-fg text-xl mt-5">Learn <span className="text-accent">&bull;</span> Practice <span className="text-accent">&bull;</span> Achieve</p>
           <div className="flex flex-wrap items-center gap-3 mt-8"><button className="btn primary btn-arrow" onClick={onRegister}>{t('startLearning')}<Arrow /></button><button className="btn ghost" onClick={onLogin}>{t('login')}</button></div>

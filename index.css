@@ -18,10 +18,12 @@
   color-scheme:dark;
 }
 *,::before,::after{border-color:rgb(var(--line))}
+/* the same button reset without :where(), for older phone browsers */
+button{background-color:transparent;background-image:none}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;color:rgb(var(--fg));background:rgb(var(--ink));font-family:Manrope,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--page)}
-h1,h2,h3,.display{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
+body{margin:0;min-height:100vh;color:rgb(var(--fg));background:rgb(var(--ink));font-family:'Manrope Variable',Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;background:var(--page)}
+h1,h2,h3,.display{font-family:'Manrope Variable',Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
 img{max-width:100%}
 
 @layer components{
@@ -86,6 +88,11 @@ label{color:rgb(var(--fg))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 }
+
+/* ---------- hero text (the first font-size is the fallback for older phones) ---------- */
+.hero-title{font-size:3.4rem;font-size:clamp(3.1rem,12.5vw,7.6rem)}
+.ghost-big{font-size:8rem;font-size:clamp(7rem,24vw,17rem)}
+.cover{position:absolute;top:0;left:0;right:0;bottom:0}
 
 /* ---------- protected question areas ---------- */
 .protected{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

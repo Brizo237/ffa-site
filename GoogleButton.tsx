@@ -31,5 +31,6 @@ export default function GoogleButton({ onCredential }: { onCredential: (credenti
     return () => { dead = true; };
   }, []);
   if (state === 'off') return null;
+  if (/FBAN|FBAV|Instagram|TikTok|musical_ly|Line\/|MicroMessenger|; wv\)/i.test(navigator.userAgent)) return <p className="muted text-xs text-center">Google sign-in does not work inside this app. Tap the menu and choose “Open in browser” (Chrome), or use your email below.</p>;
   return <div className="w-full flex justify-center min-h-[44px]"><div ref={box} className="w-full flex justify-center" /></div>;
 }

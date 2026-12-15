@@ -12,7 +12,7 @@ export default function Protected({ user, children }: { user: { full_name?: stri
   const timer = useRef<any>(null);
   useEffect(() => {
     const hide = (ms = 0) => { setHidden(true); clearTimeout(timer.current); if (ms) timer.current = setTimeout(() => setHidden(false), ms); };
-    const show = () => { if (document.visibilityState === 'visible' && document.hasFocus()) setHidden(false); };
+    const show = () => { if (document.visibilityState === 'visible') setHidden(false); };
     const onVis = () => (document.visibilityState === 'hidden' ? hide() : show());
     const onKey = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
@@ -29,10 +29,10 @@ export default function Protected({ user, children }: { user: { full_name?: stri
   }, [user.full_name, user.public_id, user.email]);
   const stop = (e: any) => e.preventDefault();
   return (
-    <div className="protected relative" onContextMenu={stop} onCopy={stop} onCut={stop} onDragStart={stop}>
+    <div className="protected relative" onContextMenu={stop} onCopy={stop} onCut={stop} onDragStart={stop} onPointerDown={() => hidden && setHidden(false)}>
       <div style={{ filter: hidden ? 'blur(22px)' : undefined, transition: 'filter .1s' }} aria-hidden={hidden}>{children}</div>
-      <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: mark }} aria-hidden />
-      {hidden && <div className="absolute inset-0 grid place-items-center text-center p-6 bg-surf/60 rounded-2xl" role="alert"><div><ShieldAlert className="mx-auto text-accent2" size={34} /><p className="font-bold mt-2">Questions are hidden</p><p className="muted text-sm">Return to this window to continue.</p></div></div>}
+      <div className="cover pointer-events-none" style={{ backgroundImage: mark }} aria-hidden />
+      {hidden && <div className="cover grid place-items-center text-center p-6 bg-surf/60 rounded-2xl" role="alert"><div><ShieldAlert className="mx-auto text-accent2" size={34} /><p className="font-bold mt-2">Questions are hidden</p><p className="muted text-sm">Return to this window to continue.</p></div></div>}
     </div>
   );
 }
