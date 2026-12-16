@@ -17,7 +17,7 @@ const found = new Map();
 const plan = {
   'app/server/src': ['auth.ts', 'bootstrap-admin.ts', 'db.ts', 'engage.ts', 'index.ts', 'migrate.ts'],
   'app/client/src': ['App.tsx', 'api.ts', 'i18n.ts', 'main.tsx', 'index.css', 'LevelBadge.tsx', 'Widgets.tsx', 'GoogleButton.tsx', 'Home.tsx', 'Auth.tsx', 'Dashboard.tsx', 'Practice.tsx', 'Tournaments.tsx', 'Leaderboard.tsx', 'Notifications.tsx', 'Learning.tsx', 'Admin.tsx', 'Exams.tsx', 'CourseBuilder.tsx', 'Teacher.tsx', 'Subjects.tsx', 'PastPapers.tsx', 'People.tsx', 'Protected.tsx', 'theme.ts', 'ErrorBoundary.tsx', 'HelpAssistant.tsx'],
-  'app/client/public': ['logo.png'],
+  'app/client/public': ['logo.png', 'boot.js', 'check.html', 'check.js', 'check-module.js'],
   'app/client': ['index.html', 'tailwind.config.js', 'postcss.config.js', 'vite.config.ts'],
   'app/database': ['schema.sql', 'seed.sql', '002_engagement.sql', '003_seed_questions.sql', '004_google_gce.sql', '005_source_people.sql'],
 };

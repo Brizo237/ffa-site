@@ -64,7 +64,9 @@ app.post('/api/payments/intents',requireAuth,allow('STUDENT'),async(_q,r)=>r.sta
 app.use('/api',engage);
 app.use('/api',(_q,r)=>r.status(404).json({error:'Not found'}));
 const here=path.dirname(fileURLToPath(import.meta.url)),dist=path.resolve(here,'../../client/dist');
-if(fs.existsSync(dist)){app.use(express.static(dist,{index:false,maxAge:'1h'}));app.get(/^\/(?!api).*/,(_q,r)=>r.sendFile(path.join(dist,'index.html')))}
+if(fs.existsSync(dist)){
+app.use(express.static(dist,{index:false,setHeaders:(r,f)=>{r.setHeader('Cache-Control',/[\\/]assets[\\/]/.test(f)?'public, max-age=31536000, immutable':'public, max-age=0, must-revalidate')}}));
+app.get(/^\/(?!api).*/,(q,r)=>{if(/\.[a-z0-9]{1,8}$/i.test(q.path)){r.status(404).type('text/plain').send('Not found');return}r.setHeader('Cache-Control','no-store');r.sendFile(path.join(dist,'index.html'))})}
 app.use((err:any,_q:express.Request,r:express.Response,_n:express.NextFunction)=>{console.error(err);r.status(500).json({error:'Server error'})});
 process.on('unhandledRejection',e=>console.error('Unhandled rejection',e));
 app.listen(Number(process.env.PORT||4000),()=>console.log('Future Focus API ready'));
